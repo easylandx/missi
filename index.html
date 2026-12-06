@@ -93,6 +93,7 @@ h2{font-size:13px;font-weight:600;color:var(--dim);margin-bottom:9px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}.chips.col{flex-direction:column}
 .chips button{font-size:13.5px;padding:7px 12px;border-radius:999px;text-align:left}
 .chips.col button{border-radius:14px}
+.chips button.more{background:transparent;border-style:dashed;color:var(--lav);font-weight:600}
 .chips button.sage{background:var(--sage2);border-color:#b9d1b4;color:var(--sageInk)}
 .ghost{font-size:12.5px;color:var(--dim);background:transparent;border-style:dashed}
 .overlay{position:fixed;inset:0;z-index:20;background:#251c4399;display:grid;place-items:center;padding:24px 18px}
@@ -126,6 +127,7 @@ footer a{color:var(--lav)}
  aside h2,.week{display:none}
  .moods button{font-size:19px;padding:4px 0}
  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+ .chips.open{flex-wrap:wrap;overflow-x:hidden;overflow-y:auto;max-height:34vh}
  .chips.col{flex-direction:row}.chips button{flex:none;white-space:nowrap;font-size:12px;padding:5px 10px}
  #side .blk:last-child{display:none}
  #chat{order:2;flex:1;min-height:0;border-radius:18px}
@@ -280,7 +282,7 @@ let voiceOn=store.get("voz","1")==="1",busy=false,chatLog=[];
 const T={
 es:{idle:"Aquí contigo",speaking:"Hablando…",pause:"⏸ Pausa",resume:"▶ Seguir",paused:"En pausa",vOn:"🔊 Voz activada",vOff:"🔈 Activar voz",replay:"↻ Repetir",
  noaudio:"Este navegador muestra el texto sin audio",tapReplay:"Pulsa «Repetir» para escucharme",listening:"Te escucho…",micperm:"Activa el permiso del micrófono",
- cap:"Cuéntame lo que quieras. Aquí no hay prisa.",ph:"Escríbele a Missi…",send:"Enviar",moodH:"¿Cómo estás hoy?",topicH:"Hablemos de",exH:"Ejercicios",
+ cap:"Cuéntame lo que quieras. Aquí no hay prisa.",ph:"Escríbele a Missi…",send:"Enviar",moodH:"¿Cómo estás hoy?",topicH:"Hablemos de",more:"Más temas +",less:"Menos temas −",exH:"Ejercicios",
  clear:"🗑 Borrar la conversación",clearSure:"¿Seguro? Pulsa otra vez",disc:"Missi es una gata con IA que acompaña, no un profesional de la salud mental. No sustituye a un psicólogo ni a un tratamiento.",
  install:"⬇ Instalar app",ios:"Para instalar: pulsa <b>Compartir</b> ⎙ → <b>Añadir a pantalla de inicio</b>",
  waTip:"Recomendar Missi por WhatsApp",helpTip:"Cómo funciona Missi",petTip:"Acariciar a Missi",vTip:"Activar o desactivar la voz",rTip:"Volver a escuchar lo último",pTip:"Pausar o seguir",micTip:"Dictar con el micrófono",close:"Cerrar",
@@ -293,7 +295,7 @@ es:{idle:"Aquí contigo",speaking:"Hablando…",pause:"⏸ Pausa",resume:"▶ Se
  shareTxt:"🐾 Missi, una gata psicóloga que te escucha y te habla, comparte esto contigo:",waRec:"🐾 Te recomiendo Missi, una gata psicóloga que te escucha y te habla: "},
 en:{idle:"Here with you",speaking:"Speaking…",pause:"⏸ Pause",resume:"▶ Resume",paused:"Paused",vOn:"🔊 Voice on",vOff:"🔈 Turn voice on",replay:"↻ Replay",
  noaudio:"This browser shows the text without audio",tapReplay:"Press “Replay” to hear me",listening:"Listening…",micperm:"Allow microphone access",
- cap:"Tell me anything. There’s no rush here.",ph:"Write to Missi…",send:"Send",moodH:"How are you today?",topicH:"Let’s talk about",exH:"Exercises",
+ cap:"Tell me anything. There’s no rush here.",ph:"Write to Missi…",send:"Send",moodH:"How are you today?",topicH:"Let’s talk about",more:"More topics +",less:"Fewer topics −",exH:"Exercises",
  clear:"🗑 Clear the conversation",clearSure:"Sure? Tap again",disc:"Missi is an AI cat who keeps you company, not a mental health professional. She is no substitute for a psychologist or treatment.",
  install:"⬇ Install app",ios:"To install: tap <b>Share</b> ⎙ → <b>Add to Home Screen</b>",
  waTip:"Recommend Missi on WhatsApp",helpTip:"How Missi works",petTip:"Pet Missi",vTip:"Turn the voice on or off",rTip:"Listen to the last reply again",pTip:"Pause or resume",micTip:"Dictate with the microphone",close:"Close",
@@ -307,6 +309,8 @@ en:{idle:"Here with you",speaking:"Speaking…",pause:"⏸ Pause",resume:"▶ Re
 };
 const tr=k=>T[ui][k];
 const TOPICS=[["anx","😰","Ansiedad","Anxiety"],["str","🌀","Estrés","Stress"],["slp","🌙","Sueño","Sleep"],["mood","🌧️","Ánimo","Mood"],["self","🪞","Autoestima","Self-esteem"],["rel","🫂","Relaciones","Relationships"],["grief","🕯️","Duelo","Grief"],["free","💬","Lo que sea","Anything"]];
+const EXTRA=[["work","💼","Trabajo","Work"],["split","💔","Ruptura","Breakup"],["anger","😤","Enfado","Anger"],["social","😳","Timidez social","Social anxiety"],["ruminate","🔁","Obsesiones","Overthinking"],["procrast","⏳","Procrastinación","Procrastination"],["body","🍽️","Cuerpo y comida","Body & food"],["decide","🧭","Decisiones","Decisions"],["lonely","🏝️","Soledad","Loneliness"],["family","👨‍👩‍👧","Familia","Family"],["intimacy","🔥","Sexo e intimidad","Sex & intimacy"],["habits","🚬","Hábitos y adicciones","Habits & addictions"]];
+let topicsOpen=false;
 const EXS=[["breath","🌬️","Respiración 4-7-8","4-7-8 breathing"],["ground","🖐️","Grounding 5-4-3-2-1","5-4-3-2-1 grounding"],["muscle","💪","Relajación muscular","Muscle relaxation"],["pause","⏱️","Pausa de 1 minuto","One-minute pause"],["thought","🧠","Registro de pensamientos","Thought record"],["daily","🌱","Reflexión del día","Thought of the day"]];
 const DAILY=[
  ["Un pensamiento no es un hecho. Antes de creértelo, pregúntate qué pruebas tienes a favor y en contra.","A thought is not a fact. Before believing it, ask what evidence you have for and against."],
@@ -479,10 +483,13 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("ex").hidden)exEnd(fal
 /* ── temas y ejercicios ── */
 function renderChips(){
   const en=ui==="en";
-  $("topics").innerHTML=TOPICS.map(t=>`<button type="button" data-t="${t[0]}">${t[1]} ${t[en?3:2]}</button>`).join("");
+  $("topics").classList.toggle("open",topicsOpen);
+  $("topics").innerHTML=(topicsOpen?TOPICS.concat(EXTRA):TOPICS).map(t=>`<button type="button" data-t="${t[0]}">${t[1]} ${t[en?3:2]}</button>`).join("")+`<button type="button" class="more" data-t="more" aria-expanded="${topicsOpen}">${tr(topicsOpen?"less":"more")}</button>`;
   $("exs").innerHTML=EXS.map(x=>`<button type="button" class="${["breath","ground","muscle","pause"].includes(x[0])?"sage":""}" data-x="${x[0]}">${x[1]} ${x[en?3:2]}</button>`).join("");
 }
-$("topics").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=TOPICS.find(x=>x[0]===b.dataset.t);
+$("topics").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.t==="more"){topicsOpen=!topicsOpen;renderChips();return}
+  const t=TOPICS.concat(EXTRA).find(x=>x[0]===b.dataset.t);if(!t)return;
   if(t[0]==="free"){hush();$("q").focus();say([{t:ui==="en"?"I’m listening. What’s on your mind?":"Te escucho. ¿Qué tienes en la cabeza?"}]);return}
   ask(tr("topicStart")(t[ui==="en"?3:2].toLowerCase()))};
 $("exs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.x;

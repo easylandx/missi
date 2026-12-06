@@ -281,7 +281,7 @@ let voiceOn=store.get("voz","1")==="1",busy=false,chatLog=[];
 
 const T={
 es:{idle:"Aquí contigo",speaking:"Hablando…",pause:"⏸ Pausa",resume:"▶ Seguir",paused:"En pausa",vOn:"🔊 Voz activada",vOff:"🔈 Activar voz",replay:"↻ Repetir",
- noaudio:"Este navegador muestra el texto sin audio",tapReplay:"Pulsa «Repetir» para escucharme",listening:"Te escucho…",micperm:"Activa el permiso del micrófono",
+ noaudio:"Este navegador muestra el texto sin audio",tapReplay:"Pulsa «Repetir» para escucharme",listening:"Te escucho…",micperm:"Activa el permiso del micrófono",micfail:"El reconocimiento de voz no está disponible ahora mismo",
  cap:"Cuéntame lo que quieras. Aquí no hay prisa.",ph:"Escríbele a Missi…",send:"Enviar",moodH:"¿Cómo estás hoy?",topicH:"Hablemos de",more:"Más temas +",less:"Menos temas −",exH:"Ejercicios",
  clear:"🗑 Borrar la conversación",clearSure:"¿Seguro? Pulsa otra vez",disc:"Missi es una gata con IA que acompaña, no un profesional de la salud mental. No sustituye a un psicólogo ni a un tratamiento.",
  install:"⬇ Instalar app",ios:"Para instalar: pulsa <b>Compartir</b> ⎙ → <b>Añadir a pantalla de inicio</b>",
@@ -294,7 +294,7 @@ es:{idle:"Aquí contigo",speaking:"Hablando…",pause:"⏸ Pausa",resume:"▶ Se
  topicStart:n=>`Quiero hablar de ${n}.`,thought:"Quiero hacer un registro de pensamientos. Guíame paso a paso, con una pregunta cada vez.",
  shareTxt:"🐾 Missi, una gata psicóloga que te escucha y te habla, comparte esto contigo:",waRec:"🐾 Te recomiendo Missi, una gata psicóloga que te escucha y te habla: "},
 en:{idle:"Here with you",speaking:"Speaking…",pause:"⏸ Pause",resume:"▶ Resume",paused:"Paused",vOn:"🔊 Voice on",vOff:"🔈 Turn voice on",replay:"↻ Replay",
- noaudio:"This browser shows the text without audio",tapReplay:"Press “Replay” to hear me",listening:"Listening…",micperm:"Allow microphone access",
+ noaudio:"This browser shows the text without audio",tapReplay:"Press “Replay” to hear me",listening:"Listening…",micperm:"Allow microphone access",micfail:"Voice recognition isn’t available right now",
  cap:"Tell me anything. There’s no rush here.",ph:"Write to Missi…",send:"Send",moodH:"How are you today?",topicH:"Let’s talk about",more:"More topics +",less:"Fewer topics −",exH:"Exercises",
  clear:"🗑 Clear the conversation",clearSure:"Sure? Tap again",disc:"Missi is an AI cat who keeps you company, not a mental health professional. She is no substitute for a psychologist or treatment.",
  install:"⬇ Install app",ios:"To install: tap <b>Share</b> ⎙ → <b>Add to Home Screen</b>",
@@ -359,7 +359,7 @@ function textLang(t){
 }
 /* parts: [{t:texto, el:tarjeta, lang}] — se lee por frases para que la voz no se corte */
 function say(parts){
-  hush();lastSpeech=parts;micHold=Date.now()+1500;if(rec){const r=rec;rec=null;r.onend=null;try{r.abort()}catch{}}
+  hush();lastSpeech=parts;micHold=Date.now()+1500;micDrop();
   if(!voiceOn){$("caption").textContent=parts[0]?.t||"";return}
   if(!synth){$("state").textContent=tr("noaudio");return}
   const my=run,queue=parts.map(p=>p.lang?p:{...p,lang:textLang(p.t)}).flatMap(p=>(p.t.match(/[^.!?…]+[.!?…]*(\s|$)|.+$/g)||[p.t]).map(t=>({...p,t:t.trim()}))).filter(p=>speakable(p.t));
@@ -385,29 +385,66 @@ function say(parts){
 const talkIdle=()=>{if(!mouthT)$("state").textContent=tr("idle")};
 function show(el){const l=$("log");l.scrollTo({top:l.scrollHeight,behavior:"smooth"})}
 function add(cls,html){const d=document.createElement("div");d.className=cls;d.innerHTML=html;$("log").appendChild(d);show(d);return d}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,micOn=false,micWatch=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,micOn=false,micWatch=null,micLive=false,micBuf="",micSendT=null,micFails=0,micShown=false;
+const MIC_DELAY=1200; /* ms de pausa tras lo último que dices antes de enviar */
 if(!SR)$("mic").hidden=true;
 const micUi=()=>{$("mic").classList.toggle("on",micOn);$("mic").setAttribute("aria-pressed",micOn?"true":"false")};
-function micStop(){
-  micOn=false;clearInterval(micWatch);micWatch=null;
-  if(rec){const r=rec;rec=null;r.onend=null;try{r.abort()}catch{}}
-  micUi();$("q").value="";if(!mouthT)talkIdle();
+/* mientras Missi habla o piensa no escuchamos, para que no se oiga a sí misma */
+const micBusy=()=>busy||paused||synth?.speaking||synth?.pending||mouthT||Date.now()<micHold;
+const micShow=tmp=>{micShown=true;$("q").value=(micBuf+" "+(tmp||"")).trim().slice(0,300)};
+function micFlush(){
+  clearTimeout(micSendT);micSendT=null;
+  const t=micBuf.trim();micBuf="";
+  if(!t)return;
+  micShown=false;
+  if(busy){$("q").value=t;return}
+  $("q").value="";ask(t);
 }
-/* escucha continua: se reactiva sola tras cada pregunta y mientras Missi habla se pausa para no oírse a sí misma */
-function micListen(){
-  if(!micOn||rec||busy||paused||synth?.speaking||mouthT||Date.now()<micHold)return;
-  const r=new SR();rec=r;r.lang=ui==="en"?"en-GB":"es-ES";r.interimResults=true;let final="";
-  r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join("");$("q").value=t;if(e.results[e.results.length-1].isFinal)final=t};
-  r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){$("q").placeholder=tr("micperm");micStop()}};
-  r.onend=()=>{
-    if(rec!==r)return;rec=null;
-    if(final.trim()&&!busy){$("q").value="";ask(final.trim())}else{$("q").value="";if(micOn&&!busy)$("state").textContent=tr("listening")}
+function micDrop(){const r=rec;rec=null;micLive=false;if(r){r.onend=null;try{r.abort()}catch{}}}
+function micStop(){
+  micOn=false;clearInterval(micWatch);micWatch=null;micDrop();
+  clearTimeout(micSendT);micSendT=null;
+  /* al parar a mano, lo que quedaba pendiente se deja en la caja para editarlo o enviarlo */
+  $("q").value=micBuf?micBuf.trim().slice(0,300):"";micBuf="";micShown=false;
+  micUi();if(!mouthT)talkIdle();
+}
+/* escucha manos libres: acumula lo que dices aunque hagas pausas y envía solo tras ~1,2 s de silencio; sigue escuchando */
+function micStart(){
+  if(!SR||!micOn||micLive||micBusy())return;
+  const r=new SR();rec=r;micLive=true;
+  r.lang=ui==="en"?"en-GB":"es-ES";r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  r.onresult=e=>{
+    if(rec!==r)return;
+    let fin="",tmp="";
+    for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else tmp+=x[0].transcript}
+    if(fin&&fin.trim()){micFails=0;micBuf=(micBuf+" "+fin.trim()).trim();micShow()}
+    else if(tmp)micShow(tmp);
+    /* cada vez que oímos algo se reinicia la cuenta atrás; cuando hay silencio, se envía */
+    if(micBuf){clearTimeout(micSendT);micSendT=setTimeout(micFlush,tmp&&!fin?MIC_DELAY+1500:MIC_DELAY)}
   };
-  try{r.start();$("state").textContent=tr("listening")}catch{rec=null}
+  r.onerror=e=>{
+    if(rec!==r)return;
+    micLive=false;
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){$("q").placeholder=tr("micperm");micStop()}
+    else if(e.error!=="no-speech"&&e.error!=="aborted"&&++micFails>=3){$("q").placeholder=tr("micfail");micStop()}
+  };
+  r.onend=()=>{
+    if(rec!==r)return;
+    rec=null;micLive=false;
+    if(micShown)micShow(); /* una frase a medias que no llegó a cerrarse se descarta; lo ya confirmado se conserva */
+  };
+  try{r.start();$("state").textContent=tr("listening")}catch{rec=null;micLive=false}
 }
 $("mic").onclick=()=>{
   if(micOn){micStop();return}
-  hush();micOn=true;micUi();micListen();clearInterval(micWatch);micWatch=setInterval(micListen,500);
+  hush();micOn=true;micFails=0;micBuf="";micUi();micStart();
+  clearInterval(micWatch);
+  micWatch=setInterval(()=>{
+    if(!micOn)return;
+    if(micBusy()){if(micLive)micDrop()}
+    else if(!micLive)micStart();
+  },400);
 };
 $("mic").setAttribute("aria-pressed","false");
 

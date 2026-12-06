@@ -1,0 +1,14 @@
+{
+  "name": "Missi · gata psicóloga",
+  "short_name": "Missi",
+  "description": "Missi, una gata carey psicóloga que te escucha y te acompaña.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eee8f6",
+  "theme_color": "#7a63b8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

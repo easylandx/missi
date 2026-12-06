@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Missi</title>
+<meta name="description" content="Missi, una gata carey psicóloga que te escucha, te habla y te acompaña con ejercicios de calma y técnicas de terapia cognitivo-conductual.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easylandx.github.io/missi/">
+<meta property="og:title" content="Missi · EasyLandX">
+<meta property="og:image" content="https://easylandx.github.io/missi/missi-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a63b8">
+<link rel="manifest" href="missi.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Missi">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eee8f6;--card:#fffcf8;--ink:#2d2740;--dim:#665e7c;--lav:#6c55b0;--lav2:#e5dcf6;--sage:#8fae8b;--sage2:#dde9d9;--sageInk:#2f4a2d;--cream:#f8efe0;--line:#e2daf0;--amber:#e8a24c}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html[lang^="en"] [data-l="es"],html:not([lang^="en"]) [data-l="en"]{display:none}
+body{font:400 15px/1.55 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column;gap:14px;
+  padding:max(22px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 14px;font-weight:500}
+button:hover{border-color:var(--lav)}button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none}
+.head-left,.head-right{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-ex img{display:block;width:34px;height:34px;border-radius:9px}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font:800 24px/1 Fraunces,Georgia,serif}
+.logo .ico{width:34px;height:34px;border-radius:10px;display:block}
+.install-btn{padding:5px 12px;font-size:12px;font-weight:600;border-radius:999px;background:var(--amber);border-color:var(--amber);color:#3a2206;white-space:nowrap}
+.lang-toggle{display:inline-flex;gap:4px;padding:3px 4px;border-radius:999px;background:var(--card)}
+.lang-toggle .flag{display:block;width:26px;height:17px;border-radius:4px;overflow:hidden;opacity:.4;filter:grayscale(.5);outline:2px solid transparent}
+.lang-toggle .flag svg{display:block;width:100%;height:100%}
+.lang-toggle[data-ui="es"] .flag[data-l="es"],.lang-toggle[data-ui="en"] .flag[data-l="en"]{opacity:1;filter:none;outline-color:var(--lav)}
+html .lang-toggle .flag[data-l]{display:block}
+#waBtn,#helpBtn{width:34px;height:34px;padding:0;display:grid;place-items:center;border-radius:50%;flex:none;text-decoration:none}
+#waBtn{background:#128c4a;color:#fff}#waBtn svg{width:19px;height:19px}
+#helpBtn{background:var(--lav);border-color:var(--lav);color:#fff;font:700 17px/1 system-ui,sans-serif}
+main{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(0,1fr) 280px;gap:16px}
+.box{background:var(--card);border-radius:26px;min-height:0;box-shadow:0 10px 30px #4a3a8014}
+#host{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 18px;gap:10px;overflow:auto}
+.stage{width:100%;max-width:220px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff 0,#dccff3 78%);position:relative;flex:none;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.stage svg{width:100%;height:100%;border-radius:50%;display:block}
+.stage.purr svg{animation:purr .12s linear 6}
+@keyframes purr{25%{transform:translateX(1.5px)}75%{transform:translateX(-1.5px)}}
+.heart{position:absolute;pointer-events:none;top:18%;font-size:24px;animation:heart 1s ease-out forwards}
+@keyframes heart{to{transform:translateY(-34px);opacity:0}}
+.ear{transform-box:fill-box;transform-origin:50% 100%;animation:twitch 6s infinite}.ear.r{animation-delay:2.1s}
+@keyframes twitch{0%,86%,94%,100%{transform:rotate(0)}90%{transform:rotate(-8deg)}}
+.talking .stage{animation:ring 1.4s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #6c55b066}100%{box-shadow:0 0 0 18px #6c55b000}}
+#head{transform-origin:120px 190px;animation:idle 7s ease-in-out infinite}
+@keyframes idle{25%{transform:rotate(1.6deg)}75%{transform:rotate(-1.6deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+#host h1{font-size:32px;font-weight:800;line-height:1}#host h1 span{color:var(--amber)}
+#state{color:var(--dim);font-size:13px;min-height:20px}
+.bars{display:flex;gap:4px;height:26px;align-items:center}
+.bars i{width:5px;height:5px;border-radius:4px;background:var(--lav);transition:height .1s}
+#caption{font-size:13.5px;background:var(--cream);border-radius:16px;padding:10px 12px;width:100%;min-height:64px}
+.voice{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#vbtn[aria-pressed="true"]{background:var(--lav);border-color:var(--lav);color:#fff}
+#chat{display:flex;flex-direction:column;overflow:hidden}
+#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;background:var(--lav);color:#fff;padding:9px 15px;border-radius:20px 20px 4px 20px;max-width:85%;overflow-wrap:anywhere}
+.bot{align-self:flex-start;max-width:92%;background:var(--cream);border-radius:20px 20px 20px 4px;padding:11px 15px;overflow-wrap:anywhere}
+.bot h3{font-size:19px;line-height:1.25;margin-bottom:6px}.bot p{margin-bottom:8px}.bot p:last-of-type{margin-bottom:2px}
+.acts{margin-top:8px}
+.mini{font-size:12px;padding:3px 10px;border-radius:99px}
+.mini.wa{display:inline-flex;align-items:center;gap:4px;background:#128c4a;border-color:#128c4a;color:#fff;font-weight:600}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--lav);animation:dot 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+form{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line)}
+form input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 15px}
+.go{background:var(--amber);border-color:var(--amber);color:#3a2206;font-weight:600}
+#mic.on{background:var(--lav2);border-color:var(--lav);animation:mic 1.4s infinite}
+@keyframes mic{0%{box-shadow:0 0 0 0 #6c55b055}100%{box-shadow:0 0 0 10px #6c55b000}}
+aside{padding:20px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+h2{font-size:13px;font-weight:600;color:var(--dim);margin-bottom:9px}
+.moods{display:flex;gap:6px}.moods button{flex:1;padding:7px 0;font-size:22px;line-height:1;border-radius:12px}
+.moods button[aria-pressed="true"]{background:var(--lav2);border-color:var(--lav)}
+.week{display:flex;gap:6px;align-items:flex-end;height:54px;margin-top:12px}
+.week div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;font-size:10px;color:var(--dim)}
+.week i{display:block;width:100%;max-width:22px;border-radius:6px 6px 3px 3px;background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips.col{flex-direction:column}
+.chips button{font-size:13.5px;padding:7px 12px;border-radius:999px;text-align:left}
+.chips.col button{border-radius:14px}
+.chips button.sage{background:var(--sage2);border-color:#b9d1b4;color:var(--sageInk)}
+.ghost{font-size:12.5px;color:var(--dim);background:transparent;border-style:dashed}
+.overlay{position:fixed;inset:0;z-index:20;background:#251c4399;display:grid;place-items:center;padding:24px 18px}
+.dialog{position:relative;width:min(620px,100%);max-height:min(86dvh,800px);overflow:auto;background:var(--card);border-radius:24px;padding:28px 28px 24px}
+.dialog h2{font-size:21px;color:var(--ink);margin:0 36px 12px 0}
+.dialog h3{font-size:15px;margin:18px 0 6px}
+.dialog p,.dialog li{font-size:14px;line-height:1.6;margin-bottom:8px}.dialog ul{padding-left:20px}
+.dialog .hero{background:var(--cream);border-radius:16px;padding:14px 16px;font-size:15px}
+.close{position:absolute;right:14px;top:14px;padding:5px 9px;border-radius:50%}
+#ex{background:#2a2147ee}
+.exwin{width:min(520px,100%);text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:18px}
+.exwin h2{color:#d9ccf5;font-size:16px;margin:0}
+#exCircle{width:min(62vw,250px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#cdbff0,#6c55b0);display:grid;place-items:center;font:800 54px Fraunces,serif;transition:transform 1s ease-in-out;transform:scale(.7);box-shadow:0 0 60px #8d78d466}
+#exText{font:600 22px/1.35 Fraunces,Georgia,serif;min-height:3em;max-width:30ch}
+.exbar{width:min(300px,80%);height:6px;border-radius:6px;background:#ffffff26;overflow:hidden}.exbar i{display:block;height:100%;width:0;background:var(--sage);transition:width .5s}
+#iosHint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 14px;font-size:12.5px;width:max-content;max-width:min(92vw,420px);box-shadow:0 8px 24px #0002}
+#iosHint button{border:0;background:transparent;padding:2px 7px}
+footer{flex:none;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.4}
+footer a{color:var(--lav)}
+@media(max-width:900px){
+ body{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:10px}
+ .logo{font-size:21px}.logo .ico,.brand-ex img{width:28px;height:28px}
+ #waBtn,#helpBtn{width:30px;height:30px}.lang-toggle .flag{width:22px;height:14px}
+ main{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+ #host{display:grid;grid-template-columns:78px 1fr;text-align:left;padding:10px 14px;gap:2px 12px;flex:none}
+ .stage{grid-row:span 3;width:78px;align-self:center}
+ #host h1{font-size:22px}.bars{display:none}
+ #caption{grid-column:1/-1;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:7px 10px;font-size:12.5px}
+ .voice{justify-content:flex-start}.voice button{font-size:12px;padding:5px 10px}
+ aside{order:1;flex:none;padding:8px 10px;gap:6px;border-radius:18px;overflow:visible}
+ aside h2,.week{display:none}
+ .moods button{font-size:19px;padding:4px 0}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+ .chips.col{flex-direction:row}.chips button{flex:none;white-space:nowrap;font-size:12px;padding:5px 10px}
+ #side .blk:last-child{display:none}
+ #chat{order:2;flex:1;min-height:0;border-radius:18px}
+ #log{padding:12px;gap:10px}form{padding:8px;gap:6px}form input{padding:10px 12px}
+ .dialog{padding:24px 20px 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-left">
+    <a class="brand-ex" href="https://easylandx.github.io/" title="EasyLandX" aria-label="EasyLandX"><img src="data:image/png;base64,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" alt="EasyLandX" width="36" height="36"></a>
+    <a class="logo" href="https://easylandx.github.io/missi/" title="Missi"><img class="ico" src="icon-192.png" alt=""><b>Missi</b></a>
+    <button type="button" id="installBtn" class="install-btn" hidden data-k="install">⬇ Instalar app</button>
+  </div>
+  <div class="head-right">
+    <button type="button" id="uiLang" class="lang-toggle" data-ui="es" title="Switch to English" aria-label="Switch to English"><span class="flag" data-l="es"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg></span><span class="flag" data-l="en"><svg viewBox="0 0 60 40" aria-hidden="true"><clipPath id="ukc"><path d="M30 20h30v20zv20h-30zh-30v-20zv-20h30z"/></clipPath><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8"/></svg></span></button>
+    <a id="waBtn" href="#" target="_blank" rel="noopener" data-tk="waTip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5"/></svg></a>
+    <button type="button" id="helpBtn" data-tk="helpTip">?</button>
+  </div>
+</header>
+
+<main>
+  <section class="box" id="host" aria-label="Missi">
+    <div class="stage" id="stage" role="button" tabindex="0" data-tk="petTip">
+      <svg viewBox="0 0 240 240" role="img" aria-label="Missi">
+        <defs><clipPath id="fc"><ellipse cx="120" cy="116" rx="76" ry="66"/></clipPath></defs>
+        <path d="M48 240c5-48 36-66 72-66s67 18 72 66z" fill="#2b2227"/>
+        <path d="M48 240c4-34 22-54 46-62-10 20-12 42-8 62z" fill="#d9822b"/>
+        <ellipse cx="120" cy="226" rx="30" ry="38" fill="#f4dfb8"/>
+        <g transform="rotate(-9 172 214)"><rect x="150" y="194" width="42" height="34" rx="4" fill="#8fae8b"/><path d="M158 194v34" stroke="#6b8c67" stroke-width="2"/><path d="M165 205h19M165 213h14" stroke="#fffcf8" stroke-width="2" stroke-linecap="round"/></g>
+        <g id="head">
+          <g class="ear"><path d="M55 100L48 30l60 34z" fill="#d9822b"/><path d="M62 82l-4-36 33 19z" fill="#e8a7a0"/></g>
+          <g class="ear r"><path d="M185 100l7-70-60 34z" fill="#2b2227"/><path d="M178 82l4-36-33 19z" fill="#e8a7a0"/></g>
+          <ellipse cx="120" cy="116" rx="76" ry="66" fill="#2b2227"/>
+          <g clip-path="url(#fc)">
+            <path d="M30 100c4-40 38-66 84-62-2 30-18 62-44 84-22 8-38-4-40-22z" fill="#d9822b"/>
+            <path d="M58 92c10-20 28-30 46-32-6 16-20 28-46 32z" fill="#2b2227"/>
+            <path d="M120 48c-10 24-14 46-12 66l12 10 12-10c2-20-2-42-12-66z" fill="#f4d9a8"/>
+            <path d="M120 100c-4 12-6 22-5 30h10c1-8-1-18-5-30z" fill="#e8a24c"/>
+            <ellipse cx="172" cy="134" rx="18" ry="11" fill="#d9822b" transform="rotate(-18 172 134)"/>
+            <ellipse cx="120" cy="146" rx="30" ry="22" fill="#efc58a"/>
+          </g>
+          <g stroke="#e8cfa6" stroke-width="3.5" fill="none" stroke-linecap="round"><path id="browL" d="M80 76q10-6 20-1"/><path id="browR" d="M140 75q10-5 20 1"/></g>
+          <g class="eye"><ellipse cx="91" cy="107" rx="13" ry="15" fill="#e8b13c"/><ellipse cx="91" cy="107" rx="6" ry="12" fill="#1d171c"/><circle cx="95" cy="101" r="4" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="149" cy="107" rx="13" ry="15" fill="#e8b13c"/><ellipse cx="149" cy="107" rx="6" ry="12" fill="#1d171c"/><circle cx="153" cy="101" r="4" fill="#fff"/></g>
+          <g fill="none" stroke="#c9a24a" stroke-width="3.5" stroke-linecap="round"><circle cx="91" cy="107" r="23" fill="#fff" fill-opacity=".1"/><circle cx="149" cy="107" r="23" fill="#fff" fill-opacity=".1"/><path d="M114 104q6-5 12 0"/><path d="M68 102L50 96M172 102l18-6"/></g>
+          <circle cx="68" cy="140" r="9" fill="#e8a7a0" opacity=".4"/><circle cx="172" cy="140" r="9" fill="#e8a7a0" opacity=".4"/>
+          <path d="M112 130h16l-8 9z" fill="#d97a7a"/>
+          <path id="smile" d="M104 145q8 9 16-4 8 13 16 4" stroke="#4a3340" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse id="mouth" cx="120" cy="150" rx="13" ry="0" fill="#8c2f45"/>
+          <g stroke="#d8cfe0" stroke-width="2" stroke-linecap="round"><path d="M72 146L30 140M73 155L34 163M168 146l42-6M167 155l39 8"/></g>
+          <path d="M82 172q38 18 76 0" stroke="#6c55b0" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <h1>Missi<span>.</span></h1>
+    <div id="state"></div>
+    <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="voice">
+      <button type="button" id="vbtn" aria-pressed="true" data-tk="vTip"></button>
+      <button type="button" id="replay" data-k="replay" data-tk="rTip"></button>
+      <button type="button" id="hush" data-tk="pTip"></button>
+    </div>
+    <div id="caption"></div>
+  </section>
+
+  <section class="box" id="chat">
+    <div id="log" aria-live="polite"></div>
+    <form id="f">
+      <input id="q" maxlength="600" autocomplete="off" data-pk="ph" data-tk="ph">
+      <button type="button" id="mic" data-tk="micTip">🎙</button>
+      <button class="go" id="send" data-k="send"></button>
+    </form>
+  </section>
+
+  <aside class="box" id="side">
+    <div class="blk"><h2 data-k="moodH"></h2><div class="moods" id="moods"></div><div class="week" id="week"></div></div>
+    <div class="blk"><h2 data-k="topicH"></h2><div class="chips" id="topics"></div></div>
+    <div class="blk"><h2 data-k="exH"></h2><div class="chips col" id="exs"></div></div>
+    <div class="blk"><button type="button" id="clear" class="ghost"></button></div>
+  </aside>
+</main>
+<footer data-k="disc"></footer>
+
+<div id="helpPanel" class="overlay" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button type="button" id="helpClose" class="close" data-tk="close">✕</button>
+    <div data-l="es">
+      <h2 id="helpTitle">🐾 Cómo funciona Missi</h2>
+      <p class="hero">Hola, soy Missi. Me gusta escuchar. Puedes contarme lo que quieras, sin filtros y sin prisa: lo difícil, lo raro, lo cotidiano. Te respondo con calma y, cuando te venga bien, con herramientas de la terapia cognitivo-conductual (TCC).</p>
+      <h3>Qué puedes hacer</h3>
+      <ul>
+        <li><strong>Hablar o escribir</strong> con el cuadro de abajo o con el micrófono. Te contesto por escrito y en voz alta.</li>
+        <li><strong>Elegir un tema</strong> (ansiedad, estrés, sueño, ánimo, autoestima, relaciones, duelo) para empezar más fácil, o «Lo que sea».</li>
+        <li><strong>Hacer un ejercicio guiado</strong> con mi voz: respiración 4-7-8, grounding 5-4-3-2-1, relajación muscular o una pausa de un minuto.</li>
+        <li><strong>Registro de pensamientos</strong>: te guío paso a paso para mirar un pensamiento que te pesa y buscar otra forma de verlo.</li>
+        <li><strong>Apuntar tu ánimo</strong> cada día con un toque y ver tu semana.</li>
+      </ul>
+      <h3>Lo que conviene saber</h3>
+      <ul>
+        <li>Soy una gata con inteligencia artificial: acompaño, no diagnostico ni receto, y <strong>no sustituyo a un psicólogo ni a un tratamiento</strong>.</li>
+        <li>Tu historial y tus ánimos se guardan solo en este dispositivo. Lo que me escribes se envía a Pollinations AI para poder responderte.</li>
+        <li>Puedo equivocarme. Si algo no te cuadra, dímelo.</li>
+      </ul>
+    </div>
+    <div data-l="en">
+      <h2>🐾 How Missi works</h2>
+      <p class="hero">Hi, I’m Missi. I like to listen. Tell me anything, unfiltered and with no rush: the hard stuff, the odd stuff, the everyday stuff. I’ll answer calmly and, when it helps, with tools from cognitive-behavioural therapy (CBT).</p>
+      <h3>What you can do</h3>
+      <ul>
+        <li><strong>Talk or type</strong> in the box below or with the microphone. I reply in writing and out loud.</li>
+        <li><strong>Pick a topic</strong> (anxiety, stress, sleep, mood, self-esteem, relationships, grief) to get started, or “Anything”.</li>
+        <li><strong>Do a guided exercise</strong> with my voice: 4-7-8 breathing, 5-4-3-2-1 grounding, muscle relaxation or a one-minute pause.</li>
+        <li><strong>Thought record</strong>: I guide you step by step to look at a thought that weighs on you and find another way to see it.</li>
+        <li><strong>Log your mood</strong> each day with one tap and see your week.</li>
+      </ul>
+      <h3>Good to know</h3>
+      <ul>
+        <li>I’m a cat powered by AI: I keep you company, I don’t diagnose or prescribe, and <strong>I’m not a substitute for a psychologist or treatment</strong>.</li>
+        <li>Your history and moods are stored only on this device. What you write to me is sent to Pollinations AI so I can answer.</li>
+        <li>I can be wrong. If something doesn’t feel right, tell me.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div id="ex" class="overlay" hidden>
+  <div class="exwin" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+    <h2 id="exTitle"></h2>
+    <div id="exCircle"><span id="exNum"></span></div>
+    <div id="exText" aria-live="polite"></div>
+    <div class="exbar"><i id="exBar"></i></div>
+    <button type="button" id="exStop" data-k="stop"></button>
+  </div>
+</div>
+<div id="iosHint" role="note" hidden><span id="iosHintText"></span><button type="button" id="iosHintClose" aria-label="✕">✕</button></div>
+
+<script>
+"use strict";
+const API="https://missi.paniaguai.workers.dev"; // Worker nuevo de Missi (missi-worker.js)
+const MODELS=["openai/gpt-5.4-nano","openai"];
+const SITE="https://easylandx.github.io/missi/";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return localStorage.getItem("missi-"+k)??d}catch{return d}},set(k,v){try{localStorage.setItem("missi-"+k,v)}catch{}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ui=store.get("ui","es");if(ui!=="en")ui="es";
+let voiceOn=store.get("voz","1")==="1",busy=false,chatLog=[];
+
+const T={
+es:{idle:"Aquí contigo",speaking:"Hablando…",pause:"⏸ Pausa",resume:"▶ Seguir",paused:"En pausa",vOn:"🔊 Voz activada",vOff:"🔈 Activar voz",replay:"↻ Repetir",
+ noaudio:"Este navegador muestra el texto sin audio",tapReplay:"Pulsa «Repetir» para escucharme",listening:"Te escucho…",micperm:"Activa el permiso del micrófono",
+ cap:"Cuéntame lo que quieras. Aquí no hay prisa.",ph:"Escríbele a Missi…",send:"Enviar",moodH:"¿Cómo estás hoy?",topicH:"Hablemos de",exH:"Ejercicios",
+ clear:"🗑 Borrar la conversación",clearSure:"¿Seguro? Pulsa otra vez",disc:"Missi es una gata con IA que acompaña, no un profesional de la salud mental. No sustituye a un psicólogo ni a un tratamiento.",
+ install:"⬇ Instalar app",ios:"Para instalar: pulsa <b>Compartir</b> ⎙ → <b>Añadir a pantalla de inicio</b>",
+ waTip:"Recomendar Missi por WhatsApp",helpTip:"Cómo funciona Missi",petTip:"Acariciar a Missi",vTip:"Activar o desactivar la voz",rTip:"Volver a escuchar lo último",pTip:"Pausar o seguir",micTip:"Dictar con el micrófono",close:"Cerrar",
+ stop:"Terminar",think:"Missi está pensando",share:"Compartir",errConn:"No he podido conectar ahora mismo. Prueba otra vez en un momento. ",
+ welcome:"<h3>Hola, soy Missi 🐾</h3><p>Soy una gata psicóloga y me gusta escuchar. Cuéntame cómo estás, elige un tema a la derecha o prueba un ejercicio de calma.</p>",
+ moodRep:["Siento que hoy pese. Estoy aquí contigo. ¿Quieres contarme qué ha pasado?","Un día así también cuenta. ¿Hay algo que te ronde la cabeza?","Me alegra oírlo. ¿Qué ha ayudado hoy? Merece la pena fijarse."],
+ moodNames:["Muy mal","Mal","Regular","Bien","Muy bien"],week:"Tu semana",
+ exDone:"Gracias por parar un momento. ¿Cómo te sientes ahora, comparado con antes?",
+ topicStart:n=>`Quiero hablar de ${n}.`,thought:"Quiero hacer un registro de pensamientos. Guíame paso a paso, con una pregunta cada vez.",
+ shareTxt:"🐾 Missi, una gata psicóloga que te escucha y te habla, comparte esto contigo:",waRec:"🐾 Te recomiendo Missi, una gata psicóloga que te escucha y te habla: "},
+en:{idle:"Here with you",speaking:"Speaking…",pause:"⏸ Pause",resume:"▶ Resume",paused:"Paused",vOn:"🔊 Voice on",vOff:"🔈 Turn voice on",replay:"↻ Replay",
+ noaudio:"This browser shows the text without audio",tapReplay:"Press “Replay” to hear me",listening:"Listening…",micperm:"Allow microphone access",
+ cap:"Tell me anything. There’s no rush here.",ph:"Write to Missi…",send:"Send",moodH:"How are you today?",topicH:"Let’s talk about",exH:"Exercises",
+ clear:"🗑 Clear the conversation",clearSure:"Sure? Tap again",disc:"Missi is an AI cat who keeps you company, not a mental health professional. She is no substitute for a psychologist or treatment.",
+ install:"⬇ Install app",ios:"To install: tap <b>Share</b> ⎙ → <b>Add to Home Screen</b>",
+ waTip:"Recommend Missi on WhatsApp",helpTip:"How Missi works",petTip:"Pet Missi",vTip:"Turn the voice on or off",rTip:"Listen to the last reply again",pTip:"Pause or resume",micTip:"Dictate with the microphone",close:"Close",
+ stop:"Finish",think:"Missi is thinking",share:"Share",errConn:"I couldn’t connect just now. Try again in a moment. ",
+ welcome:"<h3>Hi, I’m Missi 🐾</h3><p>I’m a psychologist cat and I like to listen. Tell me how you are, pick a topic on the right or try a calming exercise.</p>",
+ moodRep:["I’m sorry today feels heavy. I’m here with you. Would you like to tell me what happened?","A day like this counts too. Is something on your mind?","Glad to hear it. What helped today? It’s worth noticing."],
+ moodNames:["Very low","Low","Okay","Good","Very good"],week:"Your week",
+ exDone:"Thank you for pausing for a moment. How do you feel now compared with before?",
+ topicStart:n=>`I’d like to talk about ${n}.`,thought:"I’d like to do a thought record. Guide me step by step, one question at a time.",
+ shareTxt:"🐾 Missi, a psychologist cat who listens and talks to you, shares this with you:",waRec:"🐾 You should try Missi, a psychologist cat who listens and talks to you: "}
+};
+const tr=k=>T[ui][k];
+const TOPICS=[["anx","😰","Ansiedad","Anxiety"],["str","🌀","Estrés","Stress"],["slp","🌙","Sueño","Sleep"],["mood","🌧️","Ánimo","Mood"],["self","🪞","Autoestima","Self-esteem"],["rel","🫂","Relaciones","Relationships"],["grief","🕯️","Duelo","Grief"],["free","💬","Lo que sea","Anything"]];
+const EXS=[["breath","🌬️","Respiración 4-7-8","4-7-8 breathing"],["ground","🖐️","Grounding 5-4-3-2-1","5-4-3-2-1 grounding"],["muscle","💪","Relajación muscular","Muscle relaxation"],["pause","⏱️","Pausa de 1 minuto","One-minute pause"],["thought","🧠","Registro de pensamientos","Thought record"],["daily","🌱","Reflexión del día","Thought of the day"]];
+const DAILY=[
+ ["Un pensamiento no es un hecho. Antes de creértelo, pregúntate qué pruebas tienes a favor y en contra.","A thought is not a fact. Before believing it, ask what evidence you have for and against."],
+ ["No tienes que sentirte mejor para dar un paso pequeño. A veces la acción llega antes que las ganas.","You don’t have to feel better to take a small step. Sometimes action comes before motivation."],
+ ["Háblate como le hablarías a alguien a quien quieres.","Talk to yourself the way you would to someone you love."],
+ ["Las emociones suben, llegan a un pico y bajan. Respirar te ayuda a esperar la ola.","Emotions rise, peak and fall. Breathing helps you wait out the wave."],
+ ["«Debería» suele ser una exigencia disfrazada. Prueba con «me gustaría» y mira cómo cambia.","“Should” is often a demand in disguise. Try “I’d like to” and notice what changes."],
+ ["Hoy basta con una cosa hecha a medias. Lo imperfecto también cuenta.","One half-done thing is enough today. Imperfect counts too."],
+ ["Preocuparse no es lo mismo que resolver. Si hay algo que puedas hacer hoy, escríbelo; si no, suéltalo un rato.","Worrying is not solving. If there’s something you can do today, write it down; if not, let it rest for a while."]
+];
+function exSteps(k){const en=ui==="en",S=(t,s,o={})=>({t,s,...o});
+ if(k==="breath"){const a=[S(en?"Sit comfortably. We’ll breathe together, four rounds.":"Siéntate con comodidad. Vamos a respirar a la vez, cuatro rondas.",6,{sc:.45})];
+  for(let i=0;i<4;i++)a.push(S(en?"Breathe in through your nose":"Inhala por la nariz",4,{sc:1,n:1}),S(en?"Hold it":"Sostén el aire",7,{sc:1,n:1}),S(en?"Breathe out slowly through your mouth":"Exhala despacio por la boca",8,{sc:.45,n:1}));
+  a.push(S(en?"Well done. Notice how your body feels now.":"Muy bien. Fíjate en cómo está tu cuerpo ahora.",6,{sc:.7}));return a}
+ if(k==="ground")return en?[S("Let’s anchor to the present. Take a slow breath.",6),S("Look around and name five things you can see.",13),S("Now four things you can touch. Feel their texture.",13),S("Three sounds you can hear, near or far.",12),S("Two things you can smell, or imagine smelling.",10),S("One thing you can taste. Then a deep breath.",10),S("You’re here, now. Well done.",5)]
+  :[S("Vamos a anclarnos al presente. Respira despacio.",6),S("Mira a tu alrededor y nombra cinco cosas que puedas ver.",13),S("Ahora cuatro cosas que puedas tocar. Siente su textura.",13),S("Tres sonidos que puedas oír, cerca o lejos.",12),S("Dos cosas que puedas oler, o imaginar que hueles.",10),S("Una cosa que puedas saborear. Y una respiración profunda.",10),S("Estás aquí, ahora. Muy bien.",5)];
+ if(k==="muscle"){const g=en?["hands","arms","shoulders","face","belly","legs","feet"]:["las manos","los brazos","los hombros","la cara","la tripa","las piernas","los pies"];
+  return [S(en?"We’ll tense and release each part. Sit or lie down.":"Vamos a tensar y soltar cada zona. Siéntate o túmbate.",6),...g.map(p=>S(en?`Tense your ${p} for five seconds… and let go.`:`Tensa ${p} cinco segundos… y suelta.`,10)),S(en?"Notice the difference. Breathe.":"Nota la diferencia. Respira.",6)]}
+ return en?[S("One minute, just for you. Close your eyes if you like.",6),S("Let your shoulders drop.",8),S("Breathe in slowly, and out even slower.",12),S("Notice three sounds around you.",12),S("Ask yourself: what do I need right now?",12),S("That’s enough. Come back when you’re ready.",7)]
+  :[S("Un minuto solo para ti. Cierra los ojos si quieres.",6),S("Deja caer los hombros.",8),S("Inhala despacio, y exhala todavía más despacio.",12),S("Fíjate en tres sonidos a tu alrededor.",12),S("Pregúntate: ¿qué necesito ahora mismo?",12),S("Con esto basta. Vuelve cuando estés lista o listo.",7)];
+}
+/* ── voz y animación de Missi ── */
+let micHold=0;const synth=window.speechSynthesis;let run=0,lastSpeech=[],mouthT=null,paused=false,keep=null;
+function mouth(open){
+  $("mouth").setAttribute("ry",open);$("mouth").setAttribute("rx",open?9+Math.random()*6:13);
+  $("smile").style.opacity=open?0:1;
+  const lift=open>8?-3:0;$("browL").style.transform=$("browR").style.transform=`translateY(${lift}px)`;
+  [...$("bars").children].forEach(b=>b.style.height=(open?5+Math.random()*21:5)+"px");
+}
+function talking(on,label){
+  $("host").classList.toggle("talking",on);$("state").textContent=label||(on?tr("speaking"):tr("idle"));
+  clearInterval(mouthT);mouthT=null;
+  if(on)mouthT=setInterval(()=>mouth(Math.random()<.18?1:2+Math.random()*10),110);else mouth(0);
+}
+function hush(){run++;paused=false;$("hush").textContent=tr("pause");clearInterval(keep);synth?.cancel();talking(false);document.querySelectorAll(".news.now").forEach(e=>e.classList.remove("now"))}
+/* texto que se pronuncia: sin emojis ni símbolos de formato (la pantalla sigue mostrándolos) */
+const speakable=t=>String(t??"").replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3\u{1F3FB}-\u{1F3FF}]/gu,"").replace(/[*#_`~]/g,"").replace(/\s+/g," ").trim();
+/* idioma de un texto sin etiqueta (p. ej. respuestas de la IA): cuenta palabras muy comunes */
+function textLang(t){
+  const words=String(t).toLowerCase().match(/[\p{L}']+/gu)||[];
+  const EN=/^(the|and|is|are|you|your|i|i'm|i'll|it|it's|of|to|in|for|with|that|this|what|how|can|will|my|hello|hi|sure|yes|english|me|we|have|be|do)$/;
+  const ES=/^(el|la|los|las|y|es|son|tú|tu|yo|de|que|en|para|con|por|una|un|qué|cómo|puedo|mi|hola|claro|sí|español|me|te|se|lo|soy|estoy)$/;
+  let en=0,es=(String(t).match(/[¿¡ñ]/g)||[]).length;
+  for(const w of words){if(EN.test(w))en++;if(ES.test(w))es++}
+  return en>es?"en":es>en?"es":ui==="en"?"en":"es";
+}
+/* parts: [{t:texto, el:tarjeta, lang}] — se lee por frases para que la voz no se corte */
+function say(parts){
+  hush();lastSpeech=parts;micHold=Date.now()+1500;if(rec){const r=rec;rec=null;r.onend=null;try{r.abort()}catch{}}
+  if(!voiceOn){$("caption").textContent=parts[0]?.t||"";return}
+  if(!synth){$("state").textContent=tr("noaudio");return}
+  const my=run,queue=parts.map(p=>p.lang?p:{...p,lang:textLang(p.t)}).flatMap(p=>(p.t.match(/[^.!?…]+[.!?…]*(\s|$)|.+$/g)||[p.t]).map(t=>({...p,t:t.trim()}))).filter(p=>speakable(p.t));
+  let i=0;
+  const next=()=>{
+    if(my!==run)return;
+    document.querySelectorAll(".news.now").forEach(e=>e.classList.remove("now"));
+    const p=queue[i++];if(!p){talking(false);return}
+    const u=new SpeechSynthesisUtterance(speakable(p.t)),code=p.lang==="en"?"en-GB":"es-ES",vs=synth.getVoices();
+    const same=vs.filter(v=>v.lang.replace("_","-")===code);
+    const v=same.find(v=>/elvira|monica|mónica|helena|laura|paulina|female|google/i.test(v.name))||same[0]||vs.find(v=>v.lang.startsWith(code.slice(0,2)));
+    u.lang=code;if(v)u.voice=v;u.rate=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||matchMedia("(pointer:coarse)").matches?0.88:0.95;u.pitch=1.1;
+    u.onstart=()=>{if(my!==run)return;talking(true);$("caption").textContent=p.t;if(p.el){p.el.classList.add("now");show(p.el)}};
+    u.onboundary=()=>{if(my===run)mouth(10)};
+    u.onend=next;
+    u.onerror=e=>{if(my!==run)return;if(e.error==="not-allowed"){talking(false,tr("tapReplay"))}else next()};
+    keep=u;synth.speak(u);
+  };
+  setTimeout(next,60);
+}
+
+
+const talkIdle=()=>{if(!mouthT)$("state").textContent=tr("idle")};
+function show(el){const l=$("log");l.scrollTo({top:l.scrollHeight,behavior:"smooth"})}
+function add(cls,html){const d=document.createElement("div");d.className=cls;d.innerHTML=html;$("log").appendChild(d);show(d);return d}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,micOn=false,micWatch=null;
+if(!SR)$("mic").hidden=true;
+const micUi=()=>{$("mic").classList.toggle("on",micOn);$("mic").setAttribute("aria-pressed",micOn?"true":"false")};
+function micStop(){
+  micOn=false;clearInterval(micWatch);micWatch=null;
+  if(rec){const r=rec;rec=null;r.onend=null;try{r.abort()}catch{}}
+  micUi();$("q").value="";if(!mouthT)talkIdle();
+}
+/* escucha continua: se reactiva sola tras cada pregunta y mientras Missi habla se pausa para no oírse a sí misma */
+function micListen(){
+  if(!micOn||rec||busy||paused||synth?.speaking||mouthT||Date.now()<micHold)return;
+  const r=new SR();rec=r;r.lang=ui==="en"?"en-GB":"es-ES";r.interimResults=true;let final="";
+  r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join("");$("q").value=t;if(e.results[e.results.length-1].isFinal)final=t};
+  r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){$("q").placeholder=tr("micperm");micStop()}};
+  r.onend=()=>{
+    if(rec!==r)return;rec=null;
+    if(final.trim()&&!busy){$("q").value="";ask(final.trim())}else{$("q").value="";if(micOn&&!busy)$("state").textContent=tr("listening")}
+  };
+  try{r.start();$("state").textContent=tr("listening")}catch{rec=null}
+}
+$("mic").onclick=()=>{
+  if(micOn){micStop();return}
+  hush();micOn=true;micUi();micListen();clearInterval(micWatch);micWatch=setInterval(micListen,500);
+};
+$("mic").setAttribute("aria-pressed","false");
+
+/* ── conversación ── */
+function paras(t){return String(t).replace(/\*\*|#+ ?|^\s*[-*] /gm,"").split(/\n{2,}/).map(p=>`<p>${esc(p.trim()).replace(/\n/g,"<br>")}</p>`).join("")}
+const WA_ICO='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5"/></svg>';
+function sendWA(text){const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);const url=(mob?"whatsapp://send?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(text);if(mob)location.href=url;else window.open(url,"_blank","noopener")}
+function botBubble(text){return add("bot",paras(text)+`<div class="acts"><button type="button" class="mini wa" data-share>${WA_ICO}${tr("share")}</button></div>`)}
+$("log").onclick=e=>{const b=e.target.closest("[data-share]");if(!b)return;sendWA(tr("shareTxt")+"\n"+SITE+"\n\n"+b.closest(".bot").innerText.replace(tr("share"),"").trim())};
+function saveChat(){store.set("chat",JSON.stringify(chatLog.slice(-40)))}
+function setBusy(b){busy=b;$("send").disabled=b}
+function moodCtx(){const a=moods().slice(-7);return a.map(m=>m.d.slice(5)+": "+m.v).join(", ")}
+async function req(url,opt={},ms=45000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{...opt,signal:c.signal}),j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error(j?.error?.message||j?.error||("HTTP "+r.status));return j}finally{clearTimeout(t)}}
+async function ai(){
+  const messages=chatLog.slice(-9).map(m=>({role:m.r==="u"?"user":"assistant",content:m.t}));
+  let err="";
+  for(const model of MODELS){
+    try{const d=await req(API+"/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model,lang:ui,messages,mood:moodCtx()})});
+      const a=String(d.choices?.[0]?.message?.content||"").trim();if(a)return{answer:a}}catch(e){err=e.message||err}
+  }
+  return{error:err||"Sin respuesta"};
+}
+async function ask(q){
+  if(busy||!q)return;setBusy(true);hush();
+  add("me",esc(q));chatLog.push({r:"u",t:q});saveChat();
+  const w=add("bot",`<span class="dots" aria-label="${esc(tr("think"))}"><span></span><span></span><span></span></span>`);
+  try{
+    const r=await ai();w.remove();
+    if(!r.answer){const m=tr("errConn")+r.error;add("bot",`<p>${esc(m)}</p>`);say([{t:tr("errConn")}]);chatLog.pop();saveChat();return}
+    chatLog.push({r:"m",t:r.answer});saveChat();botBubble(r.answer);say([{t:r.answer}]);talkIdle();
+  }catch(e){w.remove();add("bot",`<p>${esc(tr("errConn"))}</p>`)}finally{setBusy(false)}
+}
+$("f").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q||busy)return;$("q").value="";ask(q)};
+
+/* ── ánimo de cada día (solo en este dispositivo) ── */
+const MOODS=["😞","😕","😐","🙂","😄"];
+const dayKey=(d=new Date())=>d.toLocaleDateString("sv-SE");
+function moods(){try{const a=JSON.parse(store.get("moods","[]"));return Array.isArray(a)?a:[]}catch{return[]}}
+function renderMoods(){
+  const today=moods().find(m=>m.d===dayKey());
+  $("moods").innerHTML=MOODS.map((e,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${today?.v===i+1}" title="${esc(T[ui].moodNames[i])}" aria-label="${esc(T[ui].moodNames[i])}">${e}</button>`).join("");
+  const byDay=new Map(moods().map(m=>[m.d,m.v])),days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
+  $("week").setAttribute("aria-label",tr("week"));
+  $("week").innerHTML=days.map(d=>{const v=byDay.get(dayKey(d));return `<div title="${v?esc(T[ui].moodNames[v-1]):""}"><i style="height:${v?12+v*8:6}px;background:${v?(v>=4?"var(--sage)":v===3?"var(--amber)":"var(--lav)"):"var(--line)"}"></i>${d.toLocaleDateString(ui==="en"?"en-GB":"es-ES",{weekday:"narrow"})}</div>`}).join("");
+}
+$("moods").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;const v=+b.dataset.v,d=dayKey();
+  store.set("moods",JSON.stringify([...moods().filter(m=>m.d!==d),{d,v}].slice(-60)));renderMoods();
+  const m=tr("moodRep")[v<=2?0:v===3?1:2];add("bot",`<p>${esc(m)}</p>`);chatLog.push({r:"m",t:m});saveChat();hush();say([{t:m}]);$("q").focus({preventScroll:true})};
+
+/* ── ejercicios guiados ── */
+let exRun=0;
+function exStart(k){
+  const steps=exSteps(k),my=++exRun,en=ui==="en";hush();
+  $("exTitle").textContent=EXS.find(x=>x[0]===k)[en?3:2];$("exCircle").style.transform="scale(.7)";$("ex").hidden=false;$("exStop").focus();
+  let i=0;
+  const go=()=>{
+    if(my!==exRun)return;
+    if(i>=steps.length)return exEnd(true);
+    const st=steps[i++];$("exText").textContent=st.t;$("exBar").style.width=(i/steps.length*100)+"%";
+    const c=$("exCircle");if(st.sc!==undefined){c.style.transitionDuration=st.s+"s";c.style.transform=`scale(${st.sc})`}
+    let n=st.s;$("exNum").textContent=st.n?n:"";
+    say([{t:st.t}]);
+    const iv=setInterval(()=>{if(my!==exRun)return clearInterval(iv);n--;if(st.n)$("exNum").textContent=Math.max(n,0)},1000);
+    setTimeout(()=>{clearInterval(iv);go()},st.s*1000);
+  };
+  go();
+}
+function exEnd(done){exRun++;$("ex").hidden=true;hush();if(done){const m=tr("exDone");add("bot",`<p>${esc(m)}</p>`);chatLog.push({r:"m",t:m});saveChat();say([{t:m}])}}
+$("exStop").onclick=()=>exEnd(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("ex").hidden)exEnd(false);else if(!$("helpPanel").hidden)closeHelp()}});
+
+/* ── temas y ejercicios ── */
+function renderChips(){
+  const en=ui==="en";
+  $("topics").innerHTML=TOPICS.map(t=>`<button type="button" data-t="${t[0]}">${t[1]} ${t[en?3:2]}</button>`).join("");
+  $("exs").innerHTML=EXS.map(x=>`<button type="button" class="${["breath","ground","muscle","pause"].includes(x[0])?"sage":""}" data-x="${x[0]}">${x[1]} ${x[en?3:2]}</button>`).join("");
+}
+$("topics").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=TOPICS.find(x=>x[0]===b.dataset.t);
+  if(t[0]==="free"){hush();$("q").focus();say([{t:ui==="en"?"I’m listening. What’s on your mind?":"Te escucho. ¿Qué tienes en la cabeza?"}]);return}
+  ask(tr("topicStart")(t[ui==="en"?3:2].toLowerCase()))};
+$("exs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.x;
+  if(k==="thought")return ask(tr("thought"));
+  if(k==="daily"){const m=DAILY[Math.floor(Date.now()/864e5)%DAILY.length][ui==="en"?1:0];add("bot",`<h3>🌱</h3>${paras(m)}`);hush();say([{t:m}]);return}
+  exStart(k)};
+let clearT=null;
+$("clear").onclick=()=>{
+  if(!clearT){$("clear").textContent=tr("clearSure");clearT=setTimeout(()=>{clearT=null;$("clear").textContent=tr("clear")},3000);return}
+  clearTimeout(clearT);clearT=null;hush();chatLog=[];saveChat();$("log").innerHTML="";$("clear").textContent=tr("clear");add("bot",tr("welcome"));
+};
+
+/* ── voz, ayuda, idioma ── */
+function voice(on){voiceOn=on;store.set("voz",on?"1":"0");$("vbtn").setAttribute("aria-pressed",on);$("vbtn").textContent=on?tr("vOn"):tr("vOff")}
+$("vbtn").onclick=()=>{voice(!voiceOn);voiceOn?say(lastSpeech):hush()};
+$("replay").onclick=()=>{voice(true);say(lastSpeech)};
+$("hush").onclick=()=>{if(!synth||(!paused&&!synth.speaking))return;paused=!paused;
+  if(paused){synth.pause();talking(false,tr("paused"));$("hush").textContent=tr("resume")}else{synth.resume();talking(true);$("hush").textContent=tr("pause")}};
+function closeHelp(){$("helpPanel").hidden=true;$("helpBtn").focus()}
+$("helpBtn").onclick=()=>{$("helpPanel").hidden=false;$("helpClose").focus()};
+$("helpClose").onclick=closeHelp;
+$("helpPanel").onclick=e=>{if(e.target===$("helpPanel"))closeHelp()};
+$("waBtn").addEventListener("click",e=>{const a=e.currentTarget,mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(mob)a.removeAttribute("target");else a.target="_blank";a.href=(mob?"whatsapp://send?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(tr("waRec")+SITE)});
+function applyUi(l){
+  ui=l==="en"?"en":"es";store.set("ui",ui);document.documentElement.lang=ui==="en"?"en-GB":"es-ES";
+  document.querySelectorAll("[data-k]").forEach(e=>{const v=T[ui][e.dataset.k];if(v!==undefined)e.textContent=v});
+  document.querySelectorAll("[data-tk]").forEach(e=>{const v=T[ui][e.dataset.tk];if(v){e.title=v;e.setAttribute("aria-label",v)}});
+  document.querySelectorAll("[data-pk]").forEach(e=>e.placeholder=T[ui][e.dataset.pk]);
+  $("uiLang").dataset.ui=ui;$("uiLang").title=ui==="en"?"Cambiar a español":"Switch to English";
+  voice(voiceOn);$("hush").textContent=paused?tr("resume"):tr("pause");
+  [["state","idle"],["caption","cap"]].forEach(([id,k])=>{const el=$(id);if(!el.textContent||[T.es[k],T.en[k]].includes(el.textContent))el.textContent=tr(k)});
+  $("iosHintText").innerHTML=tr("ios");renderChips();renderMoods();
+}
+$("uiLang").onclick=()=>applyUi(ui==="en"?"es":"en");
+
+/* ── acariciar a Missi ── */
+{let n=0,ac,t;const st=$("stage");
+ const pet=()=>{n=n%6+1;st.classList.remove("purr");void st.offsetWidth;st.classList.add("purr");
+  const h=document.createElement("span");h.className="heart";h.textContent="💜";h.style.left=(15+Math.random()*65)+"%";st.appendChild(h);setTimeout(()=>h.remove(),1000);
+  if(!mouthT){$("state").textContent="Prrrr"+"r".repeat(n)+"…";clearTimeout(t);t=setTimeout(talkIdle,2200)}
+  if(voiceOn){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const s=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
+   o.type="sawtooth";o.frequency.setValueAtTime(75,s);o.frequency.exponentialRampToValueAtTime(65,s+.8);g.gain.setValueAtTime(.1,s);g.gain.exponentialRampToValueAtTime(.001,s+.8);
+   l.frequency.value=24;lg.gain.value=.07;l.connect(lg).connect(g.gain);o.connect(g).connect(ac.destination);o.start(s);l.start(s);o.stop(s+.8);l.stop(s+.8)}catch{}}};
+ st.addEventListener("click",pet);st.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pet()}});}
+addEventListener("pagehide",()=>{synth?.cancel();micStop()});
+
+/* ── PWA ── */
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./missi-sw.js").catch(()=>{})}
+let installEvt=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;$("installBtn").hidden=false});
+$("installBtn").onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch{}installEvt=null;$("installBtn").hidden=true};
+addEventListener("appinstalled",()=>{installEvt=null;$("installBtn").hidden=true;$("iosHint").hidden=true});
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+if(isIOS&&!standalone&&store.get("iosHintOff","0")!=="1")$("iosHint").hidden=false;
+$("iosHintClose").onclick=()=>{$("iosHint").hidden=true;store.set("iosHintOff","1")};
+
+/* ── arranque ── */
+applyUi(ui);
+try{const a=JSON.parse(store.get("chat","[]"));if(Array.isArray(a))chatLog=a.filter(m=>m&&(m.r==="u"||m.r==="m")&&typeof m.t==="string")}catch{}
+if(chatLog.length){chatLog.forEach(m=>m.r==="u"?add("me",esc(m.t)):botBubble(m.t))}else add("bot",tr("welcome"));
+</script>
+</body>
+</html>
